@@ -65,6 +65,16 @@ Cevap biçimi: cüzdan adresi. Örnek: `0x3f...`
 
 Gönder: `node hackhane.mjs kopru gonder <katman> <cevap>`
 
+### Yuvarlanan vakalar
+
+Kırık Köprü tek seferlik değildir. Sunucu belirli aralıklarla (etkinlikte saatte bir) **yeni bir vaka** açar: taze veri, katmanlar sıfırlanır ve ilk-çözen yarışı yeniden başlar. Her vakayı ayrı çözerek tekrar puan ve bilet kazanırsın; birden çok vakada Çekirdek'e ulaşmak "Kâşif" rozetini verir.
+
+- Aktif vakayı `node hackhane.mjs durum` ile görürsün (Vaka #n/N ve yeni vakanın açılma saati).
+- Yeni vaka açıldığında **dosyaları yeniden indir** (`node hackhane.mjs kopru indir`) ve yeniden çöz; eski verinin cevapları yeni vakada geçmez.
+- `kopru indir`, indirdiğin verinin vaka numarasını `veri/kopru/vaka.json` içine kaydeder; `kopru gonder` bunu otomatik yollar. Vaka döndükten sonra eski cevabı gönderirsen sunucu seni uyarır.
+
+Kendi çözücünü yazarken bunu bir döngü olarak kur: durumu izle, vaka değişinde indir-ve-çöz, cevapları gönder. Blok Madeni gibi, en iyi strateji bir kez çözücü yazıp her vakaya otomatik uygulamaktır. `EPOCH_MINUTES=0` iken tek vaka vardır ve bu bölüm geçerli değildir — kit yine aynı şekilde çalışır.
+
 ---
 
 ## Blok Madeni
@@ -112,4 +122,4 @@ Gönder: `node hackhane.mjs blok gonder sablon.json`
 - Bir blokta en fazla 20 gönderim yapabilirsin. En iyi gönderimin sayılır.
 - Blok kapanınca o bloğa şablon gönderenler ücrete göre sıralanır ve 10 ile 100 arasında puan alır. Sıralama-puan dönüşümü kasıtlı olarak açıklanmamıştır. Son iki saatte puanlar iki katıdır.
 
-`ornekler/acgozlu-madenci.mjs` çalışan ama zayıf bir başlangıç noktasıdır. Neden zayıf olduğunu bulmak işin bir parçası.
+`ornekler/acgozlu-madenci.mjs` çalışan ama zayıf bir başlangıç noktasıdır. Neden zayıf olduğunu bulmak işin bir parçasıdır.

@@ -55,7 +55,10 @@ async function main() {
       const ph = { once: 'Kazı henüz başlamadı', kazi: `Blok #${m.height}, bitiş ${saat(m.endsAt)}`, bitti: 'Kazı bitti' }[m.phase];
       console.log(`${m.handle} · ${ph}`);
       console.log(`Puan: ${m.puan ?? 'gizli'} · Sıra: ${m.sira ?? 'gizli'}`);
-      console.log('Kırık Köprü: ' + m.kopru.map((k) => `${k.katman}.${k.ad} ${k.cozuldu ? 'çözüldü' : 'açık'}`).join(' · '));
+      const vakaBas = m.toplamVaka > 1
+        ? `Kırık Köprü · Vaka #${m.vaka}/${m.toplamVaka}${m.vakaBitis ? ` (yeni vaka ${saat(m.vakaBitis)})` : ''}: `
+        : 'Kırık Köprü: ';
+      console.log(vakaBas + m.kopru.map((k) => `${k.katman}.${k.ad} ${k.cozuldu ? 'çözüldü' : 'açık'}`).join(' · '));
       if (m.rozetler.length) console.log('Rozetler: ' + m.rozetler.join(', '));
       return;
     }
@@ -70,12 +73,20 @@ async function main() {
           // -2: başlık satırı ve CSV sonundaki boş satır veri satırı değildir.
           console.log(`indirildi: veri/kopru/${f} (${fmt(txt.split('\n').length - 2)} satır)`);
         }
+        // İndirilen verinin ait olduğu vakayı kaydet; gonder bunu otomatik yollar.
+        fs.writeFileSync(path.join(dir, 'vaka.json'), JSON.stringify({ vaka: info.vaka ?? 1 }));
+        if (info.toplamVaka > 1) {
+          console.log(`Aktif vaka: #${info.vaka}/${info.toplamVaka}${info.vakaBitis ? ` · yeni vaka ${saat(info.vakaBitis)} saatinde açılıyor` : ''}`);
+        }
         return;
       }
       if (sub === 'gonder') {
         const [katman, cevap] = rest;
         if (!katman || cevap === undefined) throw new Error('Kullanım: node hackhane.mjs kopru gonder <katman> <cevap>');
-        const r = await api.kopruSubmit(Number(katman), cevap.trim());
+        // İndirdiğin verinin vakasını gönder; vaka döndüyse sunucu yeniden indirmeni söyler.
+        let vaka;
+        try { vaka = JSON.parse(fs.readFileSync(path.join(VERI, 'kopru', 'vaka.json'), 'utf8')).vaka; } catch { /* vaka.json yoksa sunucu aktif vakayı kullanır */ }
+        const r = await api.kopruSubmit(Number(katman), cevap.trim(), vaka);
         if (r.dogru) console.log(`Doğru. +${r.puan} puan${r.ilkCozen ? ` (bu katmanı ${r.ilkCozen}. çözen sensin)` : ''}. Bu blok için ${r.bilet} bilet kazandın.`);
         else console.log(`Yanlış. Bu blokta bu katman için ${r.kalanDeneme} deneme hakkın kaldı.`);
         return;
