@@ -60,7 +60,7 @@ Cevap biçimi: token cinsinden, nokta ile en fazla 6 ondalık.
 
 Fazladan basılan tokenler, yani aynı transfer kimliğiyle yapılan ikinci ve sonraki basımlar ile kilit kaydında karşılığı olmayan basımlar, B zincirinde el değiştirdi. Bu tokenlerin en büyük kısmı sonunda hangi cüzdanda toplandı?
 
-Buradaki "cüzdan", fazladan basımın doğrudan alıcısıdır (`basim.csv`'deki `to` adresi) — tokenlerin daha sonra `b-zinciri-transferler.csv` üzerinden kaç el değiştirdiği değil, ilk fazladan basımın kime yapıldığı sayılır. `b-zinciri-transferler.csv`, hangi cüzdanların fazladan tokeni gerçekten elinde tuttuğunu teyit etmek için kullanılır.
+Takip kuralı: fazladan basılan tokenlerin ilk gittiği cüzdandan başlayarak `b-zinciri-transferler.csv` üzerindeki transferler izlenir. Bir cüzdan elindeki bakiyeyi başka bir adrese gönderdiğinde, fazladan kaynaklı kısım da aynı oranda o adrese taşınmış sayılır (oranlı izleme). Tokenler bu şekilde birden fazla adım dolaşabilir; cevap, bu izlemenin sonunda en çok fazladan kaynaklı bakiyeyi elinde tutan cüzdandır.
 Cevap biçimi: cüzdan adresi. Örnek: `0x3f...`
 
 Gönder: `node hackhane.mjs kopru gonder <katman> <cevap>`
