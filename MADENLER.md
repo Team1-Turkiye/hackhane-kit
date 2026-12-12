@@ -59,8 +59,6 @@ Cevap biçimi: token cinsinden, nokta ile en fazla 6 ondalık.
 #### 4. Çekirdek (400 puan)
 
 Fazladan basılan tokenler, yani aynı transfer kimliğiyle yapılan ikinci ve sonraki basımlar ile kilit kaydında karşılığı olmayan basımlar, B zincirinde el değiştirdi. Bu tokenlerin en büyük kısmı sonunda hangi cüzdanda toplandı?
-
-Buradaki "cüzdan", fazladan basımın doğrudan alıcısıdır (`basim.csv`'deki `to` adresi) — tokenlerin daha sonra `b-zinciri-transferler.csv` üzerinden kaç el değiştirdiği değil, ilk fazladan basımın kime yapıldığı sayılır. `b-zinciri-transferler.csv`, hangi cüzdanların fazladan tokeni gerçekten elinde tuttuğunu teyit etmek için kullanılır.
 Cevap biçimi: cüzdan adresi. Örnek: `0x3f...`
 
 Gönder: `node hackhane.mjs kopru gonder <katman> <cevap>`
