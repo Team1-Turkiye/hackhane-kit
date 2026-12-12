@@ -41,16 +41,26 @@ Dosyaları indir: `node hackhane.mjs kopru indir`
 
 Katmanlar sırayla açılır. Her katman için her blokta 3 deneme hakkın vardır.
 
-**1. Yüzey (100 puan).** Kaç transfer zamanında basılmadı? Zamanında basılmayan transfer: kilit kaydı olup hiç basılmamış ya da ilk basımı kilitlemeden 60 dakikadan daha geç yapılmış transferdir.
+#### 1. Yüzey (100 puan)
+
+Kaç transfer zamanında basılmadı? Zamanında basılmayan transfer: kilit kaydı olup hiç basılmamış ya da ilk basımı kilitlemeden 60 dakikadan daha geç yapılmış transferdir.
 Cevap biçimi: tam sayı. Örnek: `87`
 
-**2. Derinlik (200 puan).** Aynı transfer kimliğiyle birden fazla kez basılan transferlerde, ilk basımdan sonraki basımların toplam miktarı kaç tokendir?
+#### 2. Derinlik (200 puan)
+
+Aynı transfer kimliğiyle birden fazla kez basılan transferlerde, ilk basımdan sonraki basımların toplam miktarı kaç tokendir? "İlk basım", o transfer kimliği için `timestamp`'i en eski olan basım kaydıdır; eşit timestamp durumunda `basim.csv` içindeki satır sırası esas alınır.
 Cevap biçimi: token cinsinden, nokta ile en fazla 6 ondalık. Örnek: `12345.678901`
 
-**3. Tuzak (300 puan).** Yalnızca bir kez basılmış transferlerde basılan miktar beklenenden azsa, aradaki fark eksik basımdır. Toplam eksik basım kaç tokendir?
+#### 3. Tuzak (300 puan)
+
+Yalnızca bir kez basılmış transferlerde basılan miktar beklenenden azsa, aradaki fark eksik basımdır. Toplam eksik basım kaç tokendir?
 Cevap biçimi: token cinsinden, nokta ile en fazla 6 ondalık.
 
-**4. Çekirdek (400 puan).** Fazladan basılan tokenler, yani aynı transfer kimliğiyle yapılan ikinci ve sonraki basımlar ile kilit kaydında karşılığı olmayan basımlar, B zincirinde el değiştirdi. Bu tokenlerin en büyük kısmı sonunda hangi cüzdanda toplandı?
+#### 4. Çekirdek (400 puan)
+
+Fazladan basılan tokenler, yani aynı transfer kimliğiyle yapılan ikinci ve sonraki basımlar ile kilit kaydında karşılığı olmayan basımlar, B zincirinde el değiştirdi. Bu tokenlerin en büyük kısmı sonunda hangi cüzdanda toplandı?
+
+Buradaki "cüzdan", fazladan basımın doğrudan alıcısıdır (`basim.csv`'deki `to` adresi) — tokenlerin daha sonra `b-zinciri-transferler.csv` üzerinden kaç el değiştirdiği değil, ilk fazladan basımın kime yapıldığı sayılır. `b-zinciri-transferler.csv`, hangi cüzdanların fazladan tokeni gerçekten elinde tuttuğunu teyit etmek için kullanılır.
 Cevap biçimi: cüzdan adresi. Örnek: `0x3f...`
 
 Gönder: `node hackhane.mjs kopru gonder <katman> <cevap>`
@@ -100,6 +110,6 @@ Gönder: `node hackhane.mjs blok gonder sablon.json`
 
 - Şablon yalnızca kendi bloğu açıkken kabul edilir.
 - Bir blokta en fazla 20 gönderim yapabilirsin. En iyi gönderimin sayılır.
-- Blok kapanınca o bloğa şablon gönderenler ücrete göre sıralanır ve 10 ile 100 arasında puan alır. Son iki saatte puanlar iki katıdır.
+- Blok kapanınca o bloğa şablon gönderenler ücrete göre sıralanır ve 10 ile 100 arasında puan alır. Sıralama-puan dönüşümü kasıtlı olarak açıklanmamıştır. Son iki saatte puanlar iki katıdır.
 
 `ornekler/acgozlu-madenci.mjs` çalışan ama zayıf bir başlangıç noktasıdır. Neden zayıf olduğunu bulmak işin bir parçası.

@@ -17,9 +17,9 @@ Yapay zekâ kullanmak serbest değil, beklenen bir şeydir. Ölçülen şey, ara
 Gereksinim: Node.js 18 ya da üzeri. Başka bir paket kurmana gerek yok.
 
 ```bash
-git clone <KIT_REPO_ADRESI> hackhane-kit
+git clone https://github.com/Team1-Turkiye/hackhane-kit.git
 cd hackhane-kit
-node hackhane.mjs sunucu <SUNUCU_ADRESI>
+node hackhane.mjs sunucu https://hackhane-server-production.up.railway.app
 node hackhane.mjs kayit <takma-adin> --cuzdan 0x...   # cüzdan isteğe bağlı, AVAX ödülü için
 node hackhane.mjs durum
 ```
@@ -45,11 +45,11 @@ Bu aşamalar seni ısınmadan ustalığa taşır. Sırayla ilerlemek zorunda de�
 | Kırık Köprü 2. katman (Derinlik) | 200 |
 | Kırık Köprü 3. katman (Tuzak) | 300 |
 | Kırık Köprü 4. katman (Çekirdek) | 400 |
-| Bir katmanı ilk çözen üç kişi | +50, +30, +20 |
+| Kırık Köprü: bir katmanı ilk çözen üç kişi | +50, +30, +20 |
 | Blok Madeni, her blokta sıralamaya göre | 10 ile 100 arası (son iki saatte iki kat) |
 | Blok çekilişi kazananı | 100 (son iki saatte 200) |
 
-Kırık Köprü katmanları sırayla açılır. Her katman için her blokta 3 deneme hakkın vardır.
+Katman açılma sırası ve deneme hakları için bkz. [MADENLER.md](MADENLER.md).
 
 **Çekiliş biletleri.** Her blok kapanışında bilet sahipleri arasında bir çekiliş yapılır. Bilet kazanmanın iki yolu vardır:
 

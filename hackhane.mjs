@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Hackhane komut satırı aracı. Kullanım: node hackhane.mjs yardim
+// Hackhane komut satırı aracı. Komutsuz ya da tanımsız bir komutla çalıştırıldığında aşağıdaki yardım metni basılır.
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadConfig, saveConfig, createClient } from './lib/hackhane.js';
@@ -67,6 +67,7 @@ async function main() {
         for (const f of info.dosyalar) {
           const txt = await api.kopruFile(f);
           fs.writeFileSync(path.join(dir, f), txt);
+          // -2: başlık satırı ve CSV sonundaki boş satır veri satırı değildir.
           console.log(`indirildi: veri/kopru/${f} (${fmt(txt.split('\n').length - 2)} satır)`);
         }
         return;
@@ -99,13 +100,13 @@ async function main() {
         if (!file) throw new Error('Şablon dosyasını ver: ... gonder sablon.json');
         let body = JSON.parse(fs.readFileSync(file, 'utf8'));
         if (Array.isArray(body)) {
-          let son = null;
+          let height;
           if (!practice) {
             const sonYolu = path.join(VERI, 'blok', 'son.json');
             if (!fs.existsSync(sonYolu)) throw new Error('Blok yüksekliği bilinmiyor. Önce: node hackhane.mjs blok cek');
-            son = JSON.parse(fs.readFileSync(sonYolu, 'utf8'));
+            height = JSON.parse(fs.readFileSync(sonYolu, 'utf8')).height;
           }
-          body = { height: son?.height, txs: body };
+          body = { height, txs: body };
         }
         const r = practice ? await api.practiceSubmit(body.txs) : await api.submitBlock(body.height, body.txs);
         if (practice) console.log(`Geçerli. Ücret ${fmt(r.ucret)} · gas ${fmt(r.gas)} (deneme, puan yok)`);
@@ -114,8 +115,11 @@ async function main() {
       }
       throw new Error(`${cmd} cek | ${cmd} gonder <dosya.json>`);
     }
-    default:
+    case undefined:
       console.log(help);
+      return;
+    default:
+      throw new Error(`Bilinmeyen komut: ${cmd}\n${help}`);
   }
 }
 
